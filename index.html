@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tip Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <div class="card">
+
+      <header class="card-header">
+        <div class="header-icon">💰</div>
+        <div>
+          <h1 class="card-title">Tip Calculator</h1>
+          <p class="card-subtitle">International Currency Support</p>
+        </div>
+      </header>
+
+      <div class="conversion-banner">
+        <span class="rate-badge">$1 USD = €0.95 EUR for Euros</span>
+        <span class="rate-badge">$1 USD = ₹85 INR for Rupees</span>
+      </div>
+
+      <form id="tipForm">
+
+        <!-- Bill Total + Tax Exempt -->
+        <div class="field-group">
+          <div class="bill-label-row">
+            <label class="field-label" for="billTotal">Bill Total ($)</label>
+            <label class="checkbox-label" for="taxExempt">
+              <input type="checkbox" id="taxExempt" name="taxExempt" />
+              Tax Exempt
+            </label>
+          </div>
+          <input
+            class="field-input"
+            type="text"
+            id="billTotal"
+            name="billTotal"
+            placeholder="Enter bill amount"
+            autocomplete="off"
+          />
+          <span class="error-msg" id="billError"></span>
+        </div>
+
+        <!-- Total Bill with Tax -->
+        <div class="field-group">
+          <label class="field-label" for="billWithTax">Total Bill with Tax (11%)</label>
+          <input
+            class="field-input disabled-field"
+            type="text"
+            id="billWithTax"
+            name="billWithTax"
+            disabled
+            placeholder="—"
+          />
+        </div>
+
+        <!-- Currency Dropdown -->
+        <div class="field-group">
+          <label class="field-label" for="currency">Select Currency</label>
+          <select class="field-input field-select" id="currency" name="currency">
+            <option value="usd">US Dollars ($)</option>
+            <option value="eur">Euros (€)</option>
+            <option value="inr">Rupees (₹)</option>
+          </select>
+        </div>
+
+        <!-- Tip Slider -->
+        <div class="field-group slider-group">
+          <label class="field-label" for="tipSlider">Tip Percentage</label>
+          <div class="slider-row">
+            <input
+              class="tip-slider"
+              type="range"
+              id="tipSlider"
+              name="tipSlider"
+              min="0"
+              max="100"
+              value="0"
+            />
+            <input
+              class="field-input disabled-field tip-pct-display"
+              type="text"
+              id="tipPercentage"
+              name="tipPercentage"
+              disabled
+              value="0%"
+            />
+          </div>
+        </div>
+
+        <!-- Tip Amount -->
+        <div class="field-group">
+          <label class="field-label" for="tipAmount">Tip Amount</label>
+          <input
+            class="field-input disabled-field"
+            type="text"
+            id="tipAmount"
+            name="tipAmount"
+            disabled
+            placeholder="—"
+          />
+        </div>
+
+        <!-- Bill Total with Tip -->
+        <div class="field-group">
+          <label class="field-label" for="billWithTip">Bill Total with Tip</label>
+          <input
+            class="field-input disabled-field"
+            type="text"
+            id="billWithTip"
+            name="billWithTip"
+            disabled
+            placeholder="—"
+          />
+        </div>
+
+        <!-- Converted Tip Amount -->
+        <div class="field-group">
+          <label class="field-label" for="convertedTip">Converted Tip Amount</label>
+          <input
+            class="field-input disabled-field"
+            type="text"
+            id="convertedTip"
+            name="convertedTip"
+            disabled
+            placeholder="—"
+          />
+        </div>
+
+        <!-- Converted Total Bill with Tip and Tax -->
+        <div class="field-group">
+          <label class="field-label" for="convertedTotal">Converted Total Bill with Tip and Tax</label>
+          <input
+            class="field-input disabled-field"
+            type="text"
+            id="convertedTotal"
+            name="convertedTotal"
+            disabled
+            placeholder="—"
+          />
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

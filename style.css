@@ -1,0 +1,357 @@
+/* ===========================
+   CSS VARIABLES & RESET
+=========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0f13;
+  --card-bg: #1a1a24;
+  --card-border: #2e2e42;
+  --accent: #f0b429;
+  --accent-soft: rgba(240, 180, 41, 0.12);
+  --accent-hover: #f7c948;
+  --text-primary: #eeeef2;
+  --text-secondary: #9898b0;
+  --text-muted: #5a5a72;
+  --input-bg: #12121a;
+  --input-border: #2e2e42;
+  --input-focus: #f0b429;
+  --disabled-bg: #0d0d14;
+  --disabled-border: #1e1e2e;
+  --disabled-text: #5a5a72;
+  --error: #ff5f5f;
+  --success: #4ade80;
+  --badge-bg: rgba(240, 180, 41, 0.1);
+  --badge-border: rgba(240, 180, 41, 0.3);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+/* 
+   BASE
+ */
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(240, 180, 41, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(120, 80, 220, 0.05) 0%, transparent 50%);
+}
+
+/* 
+   PAGE WRAPPER
+ */
+.page-wrapper {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* 
+   CARD
+=*/
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow);
+  animation: fadeSlideUp 0.5s ease both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 
+   HEADER
+ */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.header-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 12px rgba(240, 180, 41, 0.5));
+}
+
+.card-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--accent);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.card-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* 
+   CONVERSION BANNER
+ */
+.conversion-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.rate-badge {
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* 
+   FORM FIELDS
+ */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.field-input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 0.7rem 1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-input::placeholder {
+  color: var(--text-muted);
+}
+
+.field-input:focus {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.15);
+}
+
+/* Select styling */
+.field-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239898b0' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  cursor: pointer;
+}
+
+.field-select option {
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
+
+/* 
+   DISABLED FIELDS
+ */
+.disabled-field {
+  background: var(--disabled-bg) !important;
+  border-color: var(--disabled-border) !important;
+  color: var(--disabled-text) !important;
+  cursor: not-allowed;
+  font-style: italic;
+}
+
+.disabled-field:not(:placeholder-shown) {
+  color: var(--success) !important;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* 
+   SLIDER
+ */
+.slider-group .field-label {
+  margin-bottom: 0;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tip-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--slider-pct, 0%), #2e2e42 var(--slider-pct, 0%), #2e2e42 100%);
+  outline: none;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.tip-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--card-bg);
+  box-shadow: 0 0 0 2px var(--accent), 0 4px 12px rgba(240, 180, 41, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tip-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px var(--accent), 0 4px 20px rgba(240, 180, 41, 0.6);
+}
+
+.tip-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--card-bg);
+  box-shadow: 0 0 0 2px var(--accent);
+  cursor: pointer;
+}
+
+.tip-pct-display {
+  width: 70px !important;
+  flex-shrink: 0;
+  text-align: center;
+  padding: 0.5rem 0.4rem !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important;
+  font-style: normal !important;
+}
+
+/* 
+   ERROR MESSAGE
+ */
+.error-msg {
+  font-size: 0.78rem;
+  color: var(--error);
+  font-weight: 500;
+  min-height: 1em;
+  transition: opacity 0.2s;
+}
+
+
+/* Tax Exempt checkbox row */
+.bill-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+
+/* 
+   RESPONSIVE – MOBILE
+ */
+@media (max-width: 480px) {
+  body {
+    padding: 1rem 0.75rem;
+    align-items: flex-start;
+  }
+
+  .card {
+    padding: 1.75rem 1.25rem;
+    border-radius: 16px;
+  }
+
+  .card-title {
+    font-size: 1.6rem;
+  }
+
+  .conversion-banner {
+    flex-direction: column;
+  }
+
+  .rate-badge {
+    font-size: 0.72rem;
+  }
+
+  .slider-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tip-pct-display {
+    width: 100% !important;
+  }
+
+  .field-input {
+    font-size: 0.95rem;
+  }
+}
